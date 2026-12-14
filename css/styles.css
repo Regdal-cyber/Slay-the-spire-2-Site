@@ -2089,6 +2089,10 @@ button, input, select, textarea {
   color: var(--text-soft);
 }
 
+.about-prose {
+  max-width: 860px;
+}
+
 .prose h2 {
   font-size: clamp(1.5rem, 2.8vw, 2rem);
   color: var(--text);
