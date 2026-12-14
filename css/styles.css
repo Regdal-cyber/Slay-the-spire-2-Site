@@ -680,7 +680,6 @@ button, input, select, textarea {
     url("../assets/img/hero.jpg");
   background-size: cover;
   background-position: center 30%;
-  border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 
