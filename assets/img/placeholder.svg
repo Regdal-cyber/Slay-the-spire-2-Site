@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Slay the Spire 2">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#2a3550"/>
+      <stop offset="0.6" stop-color="#151b28"/>
+      <stop offset="1" stop-color="#0b0e15"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3cf7a"/>
+      <stop offset="1" stop-color="#a5741f"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="url(#bg)"/>
+  <circle cx="240" cy="210" r="150" fill="none" stroke="#d9a441" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="240" cy="210" r="112" fill="none" stroke="#d9a441" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="6 10"/>
+  <path d="M240 78 L286 176 L318 204 L286 226 L286 352 L194 352 L194 226 L162 204 L194 176 Z" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M240 92 L240 340" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M214 248 L240 224 L266 248" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="404" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#efe9da" letter-spacing="1">Slay the Spire 2</text>
+  <text x="240" y="434" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#939bab" letter-spacing="3">FAN ENCYCLOPEDIA</text>
+</svg>

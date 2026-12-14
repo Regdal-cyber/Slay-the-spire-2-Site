@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Новости Slay the Spire 2: анонс, перенос, релиз в раннем доступе, рекорды онлайна, патчи и новый персонаж The Fool.">
+  <meta name="theme-color" content="#0b0e15">
+  <title>Новости — Slay the Spire 2</title>
+  <link rel="icon" href="assets/img/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l3 6 3 2-2 1v9H8v-9L6 10l3-2 3-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 3v17" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Slay the <em>Spire</em> 2</span>
+          <span class="brand-sub">Фан-энциклопедия</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="characters.html">Персонажи</a></li>
+          <li><a href="cards.html">Карты</a></li>
+          <li><a href="bosses.html">Боссы</a></li>
+          <li><a href="relics.html">Реликвии и зелья</a></li>
+          <li><a href="news.html" aria-current="page">Новости</a></li>
+          <li><a href="about.html">О проекте</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <noscript>
+    <p class="noscript">Лента новостей собирается скриптом. Включите JavaScript, чтобы увидеть раздел.</p>
+  </noscript>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Раздел 05</p>
+        <h1 id="page-title">Новости</h1>
+        <p class="page-lead">Восемь ключевых событий раннего доступа: от анонса 2024 года до The Fool, режимов Blitz и Dread в ноябре 2026-го. У каждой новости — ссылка на первоисточник.</p>
+        <ul class="page-facts">
+          <li><strong>8</strong> новостей</li>
+          <li><strong>4</strong> тега</li>
+          <li><strong>2024–2026</strong> хронология</li>
+          <li>Внешние источники</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="feed-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Хроника</p>
+            <h2 id="feed-title">Что происходит со Slay the Spire 2</h2>
+          </div>
+          <p>Новости отсортированы от свежих к старым. «Читать далее» раскрывает подробности, ссылка ведёт на материал издания.</p>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="Фильтр новостей по тегу">
+          <button class="chip" type="button" data-tag-filter="all" aria-pressed="true">Все</button>
+          <button class="chip" type="button" data-tag-filter="release" aria-pressed="false">Релиз</button>
+          <button class="chip" type="button" data-tag-filter="updates" aria-pressed="false">Обновления</button>
+          <button class="chip" type="button" data-tag-filter="characters" aria-pressed="false">Персонажи</button>
+          <button class="chip" type="button" data-tag-filter="community" aria-pressed="false">Сообщество</button>
+        </div>
+
+        <p class="result-count" id="news-count" role="status" aria-live="polite"></p>
+
+        <div class="news-list" id="news-list"></div>
+
+        <div class="empty-state" id="news-empty" hidden>
+          <h2 id="news-empty-title"></h2>
+          <p id="news-empty-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="subscribe-title">
+      <div class="container">
+        <div class="subscribe-band news-subscribe">
+          <div>
+            <p class="eyebrow">Подписка</p>
+            <h2 id="subscribe-title">Следить за обновлениями</h2>
+            <p>Пришлём письмо, когда выйдет крупный патч или новый персонаж. Это демо: данные никуда не отправляются.</p>
+          </div>
+          <form class="subscribe-form" data-form="subscribe" novalidate>
+            <div class="subscribe-row">
+              <label class="visually-hidden" for="news-email">Email для подписки</label>
+              <input class="input" id="news-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="news-email-error">
+              <button class="btn btn-primary" type="submit">Подписаться</button>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" name="consent" required aria-describedby="news-consent-error">
+              <span>Согласен на обработку email для рассылки об обновлениях.</span>
+            </label>
+            <p class="field-error" id="news-email-error" data-error-for="email"></p>
+            <p class="field-error" id="news-consent-error" data-error-for="consent"></p>
+            <p class="form-success" role="status" data-form-status hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l3 6 3 2-2 1v9H8v-9L6 10l3-2 3-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M12 3v17" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">Slay the <em>Spire</em> 2</span>
+              <span class="brand-sub">Фан-энциклопедия</span>
+            </span>
+          </a>
+          <p>Некоммерческий фанатский справочник по Slay the Spire 2: персонажи, карты, боссы, реликвии, зелья и новости раннего доступа.</p>
+          <p class="small">Данные актуальны на декабрь 2026. Сайт не связан с Mega Crit.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <h2 class="footer-title">Разделы</h2>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="characters.html">Персонажи</a></li>
+            <li><a href="cards.html">Карты</a></li>
+            <li><a href="bosses.html">Боссы</a></li>
+            <li><a href="relics.html">Реликвии и зелья</a></li>
+            <li><a href="news.html" aria-current="page">Новости</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-subscribe">
+          <h2 class="footer-title">Подписка на обновления</h2>
+          <p>Только важные патчи и новости. Это демо — письма не отправляются.</p>
+          <form class="subscribe-form" data-form="subscribe" novalidate>
+            <div class="subscribe-row">
+              <label class="visually-hidden" for="footer-email">Email для подписки</label>
+              <input class="input" id="footer-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="footer-email-error">
+              <button class="btn btn-primary" type="submit">Подписаться</button>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" name="consent" required aria-describedby="footer-consent-error">
+              <span>Согласен на обработку email для рассылки.</span>
+            </label>
+            <p class="field-error" id="footer-email-error" data-error-for="email"></p>
+            <p class="field-error" id="footer-consent-error" data-error-for="consent"></p>
+            <p class="form-success" role="status" data-form-status hidden></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Фан-сайт Slay the Spire 2. Игра и изображения — Mega Crit. Не аффилирован.</p>
+        <p><a href="about.html#sources">Источники</a> · <a href="about.html#feedback">Обратная связь</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

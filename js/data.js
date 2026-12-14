@@ -1,0 +1,643 @@
+/* ==========================================================================
+   Slay the Spire 2 — фан-сайт. Данные.
+   Источники: megacrit.com, Steam (app 2868840), Slay the Spire Wiki (wiki.gg),
+   Wikipedia, PC Gamer, IGN, Polygon, GamesRadar, GameSpot.
+   Данные актуальны на декабрь 2026. Права на игру и изображения — Mega Crit.
+   ========================================================================== */
+
+window.STS_DATA = {
+  meta: {
+    updated: "декабрь 2026",
+    game: "Slay the Spire 2",
+    developer: "Mega Crit",
+    release: "5 марта 2026",
+    releaseNote: "ранний доступ",
+    sources: [
+      { label: "Mega Crit", url: "https://www.megacrit.com/" },
+      { label: "Steam", url: "https://store.steampowered.com/app/2868840/" },
+      { label: "Slay the Spire Wiki", url: "https://slaythespire.wiki.gg/" },
+      { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Slay_the_Spire_II" }
+    ]
+  },
+
+  ui: {
+    /* Тексты интерфейса, которые подставляет main.js */
+    resultCount: "Показано {visible} из {total}",
+    bossesCount: "Боссов: {visible} из {total}",
+    newsCount: "Новостей: {visible} из {total}",
+    itemsCount: "Предметов: {visible} из {total}",
+
+    cardsEmptyTitle: "Карты не найдены",
+    cardsEmptyText: "Попробуйте изменить запрос или сбросить фильтры.",
+    bossesEmptyTitle: "Боссов не найдено",
+    bossesEmptyText: "Для выбранного акта пока нет карточек.",
+    newsEmptyTitle: "Новостей не найдено",
+    newsEmptyText: "Выберите другой тег или покажите все новости.",
+    itemsEmptyTitle: "Предметов не найдено",
+    itemsEmptyText: "Для выбранной редкости пока нет предметов.",
+
+    resetFilters: "Сбросить фильтры",
+    readMore: "Читать далее",
+    sourceLabel: "Источник",
+    cardUpgradeLabel: "Улучшение:",
+    starCost: "★ {n}",
+    costAria: "Стоимость: {cost}",
+
+    cardsLink: "Карты персонажа →",
+    statHp: "HP",
+    statEnergy: "Энергия",
+    statRelic: "Реликвия",
+    statPerTurn: "за ход",
+    labelAsc: "{n} на Ascension",
+    tacticLabel: "Тактика",
+    difficultyLabel: "Сложность {n} из 5",
+    difficultyAria: "Сложность {n} из 5",
+
+    characterAny: "Все персонажи",
+    typeAny: "Все типы",
+    rarityAny: "Все редкости",
+    costAny: "Любая стоимость",
+    costX: "X (переменная)",
+    cost3: "3+",
+    characterLabel: "Персонаж",
+
+    previewHint: "Наведите на предмет или сфокусируйтесь, чтобы увидеть описание. На телефоне — коснитесь тайла.",
+    previewRelic: "Реликвия",
+    previewPotion: "Зелье",
+    previewCharacter: "Персонаж",
+    previewRarity: "Редкость",
+
+    cardTypes: {
+      attack: "Атака",
+      skill: "Навык",
+      power: "Талант"
+    },
+    cardRarities: {
+      basic: "Базовая",
+      common: "Обычная",
+      uncommon: "Необычная",
+      rare: "Редкая"
+    },
+    relicRarities: {
+      starter: "Стартовая",
+      common: "Обычная",
+      uncommon: "Необычная",
+      rare: "Редкая",
+      shop: "Магазин",
+      ancient: "Древняя"
+    },
+    potionRarities: {
+      common: "Обычная",
+      uncommon: "Необычная",
+      rare: "Редкая"
+    },
+    characterNames: {
+      Ironclad: "Ironclad",
+      Silent: "Silent",
+      Defect: "Defect",
+      Necrobinder: "Necrobinder",
+      Regent: "Regent",
+      Fool: "Fool",
+      Any: "Любой персонаж"
+    },
+    actShort: {
+      overgrowth: "Акт 1",
+      underdocks: "Акт 1",
+      hive: "Акт 2",
+      glory: "Акт 3"
+    },
+
+    form: {
+      nameInvalid: "Введите имя — не меньше 2 символов.",
+      emailRequired: "Введите email.",
+      emailInvalid: "Похоже, email указан неверно.",
+      messageInvalid: "Расскажите подробнее — не меньше 10 символов.",
+      consentInvalid: "Нужно согласие на обработку данных.",
+      feedbackSuccess: "Спасибо, сообщение отправлено. Это демо: данные никуда не уходят.",
+      subscribeSuccess: "Готово! Подписка оформлена. Это демо: данные никуда не уходят."
+    }
+  },
+
+  characters: [
+    {
+      id: "ironclad",
+      name: "Ironclad",
+      ru: "Железный клинок",
+      status: "Возвращается",
+      role: "Воин ближнего боя",
+      tagline: "Демоническая сила, кровь и тяжёлые удары.",
+      hp: 80,
+      ascHp: 64,
+      energy: 3,
+      relic: "Burning Blood",
+      relicRu: "В конце боя восстановить 6 HP.",
+      mechanic: "Сила, уязвимость, самоповреждение и истощение карт.",
+      archetypes: ["Уязвимость", "Истощение", "Урон себе"],
+      unlock: "Доступен с первого запуска",
+      quote: "Последний солдат Железных клинков. Продал душу, чтобы обуздать демоническую силу.",
+      image: "assets/img/char-ironclad.png",
+      accent: "#c8553d"
+    },
+    {
+      id: "silent",
+      name: "Silent",
+      ru: "Безмолвная",
+      status: "Возвращается",
+      role: "Охотница",
+      tagline: "Яд, заточки и холодный расчёт.",
+      hp: 70,
+      ascHp: 56,
+      energy: 3,
+      relic: "Ring of the Snake",
+      relicRu: "В начале каждого боя взять 2 дополнительные карты.",
+      mechanic: "Яд, заточки (Shiv) и сброс карт с ключевым словом Sly.",
+      archetypes: ["Яд", "Заточки", "Сброс"],
+      unlock: "После первого забега за Ironclad",
+      quote: "Охотница из-за пределов Шпиля. Готова пронзить и отравить любого на своём пути.",
+      image: "assets/img/char-silent.png",
+      accent: "#4f9e6e"
+    },
+    {
+      id: "defect",
+      name: "Defect",
+      ru: "Дефект",
+      status: "Возвращается",
+      role: "Автоматон",
+      tagline: "Сферы, фокус и десятки талантов.",
+      hp: 75,
+      ascHp: 60,
+      energy: 3,
+      relic: "Cracked Core",
+      relicRu: "В начале каждого боя создать 1 сферу молнии.",
+      mechanic: "Создание и высвобождение сфер, рост фокуса, карты за 0 энергии.",
+      archetypes: ["Сферы", "Фокус", "Нулевая стоимость"],
+      unlock: "После забега за Necrobinder",
+      quote: "Автоматон, бесконечно перестраивающий себя, чтобы выжить. В бою раскрывает орбитальные технологии.",
+      image: "assets/img/char-defect.png",
+      accent: "#4b8fd0"
+    },
+    {
+      id: "necrobinder",
+      name: "Necrobinder",
+      ru: "Некропуты",
+      status: "Новый",
+      role: "Лич-некромант",
+      tagline: "Ости, Погибель и украденные души.",
+      hp: 66,
+      ascHp: 52,
+      energy: 3,
+      relic: "Bound Phylactery",
+      relicRu: "В начале вашего хода совершить Призыв 1.",
+      mechanic: "Ости — рука-компаньон: принимает урон и бьёт за хозяйку. Призыв растит его запас HP, Погибель добивает врагов.",
+      archetypes: ["Ости", "Погибель", "Души"],
+      unlock: "После забега за Regent",
+      quote: "Порождение Шпиля, лич, жаждущая мести. В бою полагается на верную левую руку — Ости.",
+      image: "assets/img/char-necrobinder.png",
+      accent: "#8f73c9"
+    },
+    {
+      id: "regent",
+      name: "Regent",
+      ru: "Регент",
+      status: "Новый",
+      role: "Наследник звёздного трона",
+      tagline: "Звёзды, прислужники и парящий клинок.",
+      hp: 75,
+      ascHp: 60,
+      energy: 3,
+      relic: "Divine Right",
+      relicRu: "В начале каждого боя получить 3 звезды.",
+      mechanic: "Звёзды — второй ресурс, который сохраняется между ходами. Прислужники и Ковка усиливают Клинок суверена.",
+      archetypes: ["Звёзды", "Прислужники", "Ковка"],
+      unlock: "После забега за Silent",
+      quote: "Наследник Трона Звёзд. Владеет космическими силами, но предпочитает, чтобы работу делали прислужники.",
+      image: "assets/img/char-regent.png",
+      accent: "#d1a33f"
+    },
+    {
+      id: "fool",
+      name: "Fool",
+      ru: "Шут",
+      status: "Новый",
+      role: "Бард и лучник",
+      tagline: "Стрелы, мелодии и эмоции.",
+      hp: 77,
+      ascHp: 61,
+      energy: 3,
+      relic: "Song Bow",
+      relicRu: "Начинать каждый бой с 6 прицела.",
+      mechanic: "Единственная стрела: выстрел пронзает врага, пока её не выбьют тремя атаками. Мелодии, Прицел и Растяжение усиливают выстрелы.",
+      archetypes: ["Стрела", "Мелодии", "Эмоции"],
+      unlock: "Последний открываемый персонаж",
+      quote: "Любимый музыкант, оживлявший Столицу. Был вынужден бежать и укрылся в Шпиле.",
+      image: "assets/img/char-fool.png",
+      accent: "#d4779b"
+    }
+  ],
+
+  cards: [
+    /* ---------------- Ironclad ---------------- */
+    { id: "bash", name: "Bash", ru: "Сокрушение", character: "ironclad", type: "attack", rarity: "basic", cost: 2,
+      desc: "Нанести 8 урона. Наложить 2 уязвимости.", up: "10 урона и 3 уязвимости." },
+    { id: "defend-ironclad", name: "Defend", ru: "Защита", character: "ironclad", type: "skill", rarity: "basic", cost: 1,
+      desc: "Получить 5 блоков.", up: "8 блоков." },
+    { id: "anger", name: "Anger", ru: "Ярость", character: "ironclad", type: "attack", rarity: "common", cost: 0,
+      desc: "Нанести 6 урона. Добавить копию этой карты в стопку сброса.", up: "8 урона." },
+    { id: "inflame", name: "Inflame", ru: "Воспламенение", character: "ironclad", type: "power", rarity: "uncommon", cost: 1,
+      desc: "Получить 2 силы.", up: "3 силы." },
+    { id: "bloodletting", name: "Bloodletting", ru: "Кровопускание", character: "ironclad", type: "skill", rarity: "uncommon", cost: 0,
+      desc: "Потерять 3 HP. Получить 2 энергии.", up: "3 энергии." },
+    { id: "bludgeon", name: "Bludgeon", ru: "Дубина", character: "ironclad", type: "attack", rarity: "uncommon", cost: 3,
+      desc: "Нанести 32 урона.", up: "42 урона." },
+    { id: "demon-form", name: "Demon Form", ru: "Демоническая форма", character: "ironclad", type: "power", rarity: "rare", cost: 3,
+      desc: "В начале каждого хода получать 3 силы.", up: "4 силы." },
+    { id: "offering", name: "Offering", ru: "Жертвоприношение", character: "ironclad", type: "skill", rarity: "rare", cost: 0,
+      desc: "Потерять 6 HP. Получить 2 энергии. Взять 3 карты. Истощение.", up: "Взять 5 карт." },
+    { id: "impervious", name: "Impervious", ru: "Неуязвимость", character: "ironclad", type: "skill", rarity: "rare", cost: 2,
+      desc: "Получить 30 блоков. Истощение.", up: "40 блоков." },
+
+    /* ---------------- Silent ---------------- */
+    { id: "neutralize", name: "Neutralize", ru: "Нейтрализация", character: "silent", type: "attack", rarity: "basic", cost: 0,
+      desc: "Нанести 3 урона. Наложить 1 слабость.", up: "4 урона и 2 слабости." },
+    { id: "defend-silent", name: "Defend", ru: "Защита", character: "silent", type: "skill", rarity: "basic", cost: 1,
+      desc: "Получить 5 блоков.", up: "8 блоков." },
+    { id: "blade-dance", name: "Blade Dance", ru: "Танец клинков", character: "silent", type: "skill", rarity: "common", cost: 1,
+      desc: "Добавить 3 заточки в руку. Истощение.", up: "4 заточки." },
+    { id: "backflip", name: "Backflip", ru: "Сальто", character: "silent", type: "skill", rarity: "common", cost: 1,
+      desc: "Получить 5 блоков. Взять 2 карты.", up: "8 блоков." },
+    { id: "deadly-poison", name: "Deadly Poison", ru: "Смертельный яд", character: "silent", type: "skill", rarity: "common", cost: 1,
+      desc: "Наложить 5 яда.", up: "7 яда." },
+    { id: "footwork", name: "Footwork", ru: "Работа ног", character: "silent", type: "power", rarity: "uncommon", cost: 1,
+      desc: "Получить 2 ловкости.", up: "3 ловкости." },
+    { id: "noxious-fumes", name: "Noxious Fumes", ru: "Ядовитые пары", character: "silent", type: "power", rarity: "uncommon", cost: 1,
+      desc: "В начале хода накладывать 2 яда всем врагам.", up: "3 яда." },
+    { id: "adrenaline", name: "Adrenaline", ru: "Адреналин", character: "silent", type: "skill", rarity: "rare", cost: 0,
+      desc: "Получить 1 энергию. Взять 2 карты. Истощение.", up: "2 энергии." },
+    { id: "envenom", name: "Envenom", ru: "Отравление", character: "silent", type: "power", rarity: "rare", cost: 2,
+      desc: "Когда атака наносит незаблокированный урон, накладывать 1 яд.", up: "2 яда." },
+
+    /* ---------------- Defect ---------------- */
+    { id: "dualcast", name: "Dualcast", ru: "Двойное высвобождение", character: "defect", type: "skill", rarity: "basic", cost: 1,
+      desc: "Высвободить крайнюю правую сферу дважды." },
+    { id: "defend-defect", name: "Defend", ru: "Защита", character: "defect", type: "skill", rarity: "basic", cost: 1,
+      desc: "Получить 5 блоков.", up: "8 блоков." },
+    { id: "ball-lightning", name: "Ball Lightning", ru: "Шаровая молния", character: "defect", type: "attack", rarity: "common", cost: 1,
+      desc: "Нанести 7 урона. Создать 1 сферу молнии.", up: "10 урона." },
+    { id: "claw", name: "Claw", ru: "Коготь", character: "defect", type: "attack", rarity: "common", cost: 0,
+      desc: "Нанести 3 урона. Увеличить урон всех карт «Коготь» на 2 до конца боя.", up: "4 урона, прирост 3." },
+    { id: "coolheaded", name: "Coolheaded", ru: "Хладнокровие", character: "defect", type: "skill", rarity: "common", cost: 1,
+      desc: "Создать 1 сферу льда. Взять 1 карту.", up: "Взять 2 карты." },
+    { id: "charge-battery", name: "Charge Battery", ru: "Заряд батареи", character: "defect", type: "skill", rarity: "common", cost: 1,
+      desc: "Получить 7 блоков. В следующем ходу получить 1 энергию.", up: "10 блоков." },
+    { id: "glacier", name: "Glacier", ru: "Ледник", character: "defect", type: "skill", rarity: "uncommon", cost: 2,
+      desc: "Получить 6 блоков. Создать 2 сферы льда.", up: "9 блоков." },
+    { id: "defragment", name: "Defragment", ru: "Дефрагментация", character: "defect", type: "power", rarity: "rare", cost: 1,
+      desc: "Получить 1 фокус.", up: "2 фокуса." },
+    { id: "echo-form", name: "Echo Form", ru: "Форма эха", character: "defect", type: "power", rarity: "rare", cost: 3,
+      desc: "Эфирная. Первая карта, разыгрываемая каждый ход, разыгрывается дополнительно.", up: "Убирает «Эфирную»." },
+
+    /* ---------------- Necrobinder ---------------- */
+    { id: "bodyguard", name: "Bodyguard", ru: "Телохранитель", character: "necrobinder", type: "skill", rarity: "basic", cost: 1,
+      desc: "Призыв 5: Ости получает 5 максимального HP.", up: "Призыв 7." },
+    { id: "defend-necrobinder", name: "Defend", ru: "Защита", character: "necrobinder", type: "skill", rarity: "basic", cost: 1,
+      desc: "Получить 5 блоков.", up: "8 блоков." },
+    { id: "poke", name: "Poke", ru: "Тычок", character: "necrobinder", type: "attack", rarity: "common", cost: 0,
+      desc: "Ости наносит 6 урона.", up: "9 урона." },
+    { id: "blight-strike", name: "Blight Strike", ru: "Удар порчи", character: "necrobinder", type: "attack", rarity: "common", cost: 1,
+      desc: "Нанести 9 урона. Наложить Погибель в размере нанесённого урона.", up: "11 урона." },
+    { id: "grave-warden", name: "Grave Warden", ru: "Смотритель могил", character: "necrobinder", type: "skill", rarity: "common", cost: 1,
+      desc: "Получить 8 блоков. Добавить «Душу» в стопку добора.", up: "11 блоков." },
+    { id: "bone-shards", name: "Bone Shards", ru: "Осколки костей", character: "necrobinder", type: "attack", rarity: "uncommon", cost: 1,
+      desc: "Если Ости жив, он наносит 9 урона всем врагам, а вы получаете 9 блоков. Ости погибает.", up: "12 урона и 12 блоков." },
+    { id: "dirge", name: "Dirge", ru: "Погребальная песнь", character: "necrobinder", type: "skill", rarity: "uncommon", cost: -1,
+      desc: "Призыв X раз. Добавить X душ в стопку добора. Истощение.", up: "Добавляет X+1 душ." },
+    { id: "devour-life", name: "Devour Life", ru: "Пожирание жизни", character: "necrobinder", type: "power", rarity: "rare", cost: 1,
+      desc: "Каждый раз, разыгрывая «Душу», совершать Призыв 1.", up: "Призыв 2." },
+    { id: "necro-mastery", name: "Necro Mastery", ru: "Мастерство некроманта", character: "necrobinder", type: "power", rarity: "rare", cost: 2,
+      desc: "Призыв 5. Когда Ости теряет HP, все враги теряют столько же HP.", up: "Призыв 8." },
+
+    /* ---------------- Regent ---------------- */
+    { id: "falling-star", name: "Falling Star", ru: "Падающая звезда", character: "regent", type: "attack", rarity: "basic", cost: 0, star: 2,
+      desc: "Нанести 8 урона. Наложить 1 слабость и 1 уязвимость.", up: "12 урона." },
+    { id: "defend-regent", name: "Defend", ru: "Защита", character: "regent", type: "skill", rarity: "basic", cost: 1,
+      desc: "Получить 5 блоков.", up: "8 блоков." },
+    { id: "astral-pulse", name: "Astral Pulse", ru: "Астральный импульс", character: "regent", type: "attack", rarity: "common", cost: 0, star: 3,
+      desc: "Нанести 6 урона всем врагам дважды.", up: "8 урона дважды." },
+    { id: "cloak-of-stars", name: "Cloak of Stars", ru: "Плащ звёзд", character: "regent", type: "skill", rarity: "common", cost: 0, star: 1,
+      desc: "Получить 7 блоков.", up: "10 блоков." },
+    { id: "guiding-star", name: "Guiding Star", ru: "Путеводная звезда", character: "regent", type: "attack", rarity: "common", cost: 1, star: 1,
+      desc: "Нанести 12 урона. В следующем ходу взять 2 карты.", up: "13 урона, взять 3 карты." },
+    { id: "hegemony", name: "Hegemony", ru: "Гегемония", character: "regent", type: "attack", rarity: "uncommon", cost: 2,
+      desc: "Нанести 15 урона. В следующем ходу получить 2 энергии.", up: "18 урона, 3 энергии." },
+    { id: "genesis", name: "Genesis", ru: "Генезис", character: "regent", type: "power", rarity: "rare", cost: 2,
+      desc: "В начале хода получать 2 звезды.", up: "3 звезды." },
+    { id: "big-bang", name: "Big Bang", ru: "Большой взрыв", character: "regent", type: "skill", rarity: "rare", cost: 0,
+      desc: "Взять 1 карту. Получить 1 энергию. Получить 1 звезду. Ковка 5. Истощение.", up: "Добавляет «Врождённая»." },
+    { id: "comet", name: "Comet", ru: "Комета", character: "regent", type: "attack", rarity: "rare", cost: 0, star: 5,
+      desc: "Нанести 33 урона. Наложить 3 слабости и 3 уязвимости.", up: "44 урона." },
+
+    /* ---------------- Fool ---------------- */
+    { id: "foolish-shot", name: "Foolish Shot", ru: "Шутовской выстрел", character: "fool", type: "attack", rarity: "basic", cost: 1,
+      desc: "Выстрелить стрелой: 15 урона.", up: "20 урона." },
+    { id: "defend-fool", name: "Defend", ru: "Защита", character: "fool", type: "skill", rarity: "basic", cost: 1,
+      desc: "Получить 5 блоков.", up: "8 блоков." },
+    { id: "quick-shot", name: "Quick Shot", ru: "Быстрый выстрел", character: "fool", type: "attack", rarity: "common", cost: 0,
+      desc: "Выстрелить стрелой: 10 урона.", up: "13 урона." },
+    { id: "bow-smack", name: "Bow Smack", ru: "Удар луком", character: "fool", type: "attack", rarity: "common", cost: 1,
+      desc: "Нанести 8 урона. Если враг пронзён, получить 1 энергию.", up: "11 урона." },
+    { id: "nock", name: "Nock", ru: "Натяжение", character: "fool", type: "skill", rarity: "common", cost: 0,
+      desc: "Получить 5 прицела.", up: "7 прицела." },
+    { id: "blossom-shot", name: "Blossom Shot", ru: "Цветущий выстрел", character: "fool", type: "attack", rarity: "uncommon", cost: 2,
+      desc: "Выстрелить стрелой: 14 урона и получить столько же «Растяжения».", up: "18 урона." },
+    { id: "melodic-shot", name: "Melodic Shot", ru: "Мелодичный выстрел", character: "fool", type: "attack", rarity: "rare", cost: 1,
+      desc: "Выстрелить стрелой: 12 урона. Дополнительный удар за каждую мелодию.", up: "14 урона." },
+    { id: "encore", name: "Encore", ru: "На бис", character: "fool", type: "skill", rarity: "rare", cost: 0,
+      desc: "Получить 1 энергию. Взять 2 карты. В этом ходу можно разыграть ещё только 1 карту.", up: "Взять 3 карты." },
+    { id: "quiver", name: "Quiver", ru: "Колчан", character: "fool", type: "power", rarity: "uncommon", cost: 1,
+      desc: "Получить 1 дополнительную стрелу.", up: "Добавляет «Врождённая»." }
+  ],
+
+  bosses: [
+    {
+      id: "ceremonial-beast", name: "Ceremonial Beast", act: "overgrowth", hp: 252, ascHp: 262,
+      image: "assets/img/boss-ceremonial-beast.png", difficulty: 3,
+      mechanic: "«Плуг»: когда HP опускается до порога, теряет силу и оглушается.",
+      tactic: "Босс заставляет считать урон: не тратьте весь бурст на первую половину, оставьте запас на момент срабатывания «Плуга».",
+      tags: ["Акт 1", "Overgrowth"]
+    },
+    {
+      id: "vantom", name: "Vantom", act: "overgrowth", hp: 173, ascHp: 183,
+      image: "assets/img/boss-vantom.png", difficulty: 3,
+      mechanic: "«Скользкий 9»: следующие 9 раз при потере HP теряет лишь 1 HP. Чередует одиночные и двойные атаки, добавляет «Раны» в сброс.",
+      tactic: "Сбивайте стаки «Скользкого» мультиударами, ядом или мелкими потерями HP и только потом вкладывайтесь в основной урон. Под «Расчленение» (27 урона) обязательно держите блок.",
+      tags: ["Акт 1", "Overgrowth"]
+    },
+    {
+      id: "lagavulin-matriarch", name: "Lagavulin Matriarch", act: "underdocks", hp: 222, ascHp: 233,
+      image: "assets/img/boss-lagavulin.png", difficulty: 3,
+      mechanic: "Спит первые 3 хода, имеет 12 «Покрытия» и бьёт тяжёлыми одиночными ударами.",
+      tactic: "Пока босс спит, успейте разыграть усиления. Разбудив его, сразу ставьте блок: первый удар после пробуждения особенно болезненный.",
+      tags: ["Акт 1", "Underdocks"]
+    },
+    {
+      id: "soul-fysh", name: "Soul Fysh", act: "underdocks", hp: 211, ascHp: 221,
+      image: "assets/img/boss-soul-fysh.png", difficulty: 4,
+      mechanic: "Периодически становится неосязаемым, засоряет колоду статусами и чередует урон с ослаблениями.",
+      tactic: "Не вкладывайте весь урон в ходы с «Неосязаемостью». Чистите колоду и держите план на затяжной бой, а не на один взрывной ход.",
+      tags: ["Акт 1", "Underdocks"]
+    },
+    {
+      id: "waterfall-giant", name: "Waterfall Giant", act: "underdocks", hp: 240, ascHp: 250,
+      image: "assets/img/boss-waterfall-giant.png", difficulty: 4,
+      mechanic: "Копит «Извержение пара», лечится и усиливает удары с каждым ходом.",
+      tactic: "Это гонка на урон: чем дольше бой, тем опаснее босс. Уязвимость и яд работают лучше, чем попытки переждать.",
+      tags: ["Акт 1", "Underdocks"]
+    },
+    {
+      id: "crusher", name: "Crusher", act: "hive", hp: 209, ascHp: 219,
+      image: "assets/img/boss-crusher.png", difficulty: 4,
+      mechanic: "Часть дуэта Kaiser Crab. «Атака со спины» и «Ярость краба» наказывают за пассивную игру.",
+      tactic: "Сначала разберитесь с более опасной половиной дуэта, затем добивайте вторую. Массовый урон экономит ходы и снижает суммарный входящий урон.",
+      tags: ["Акт 2", "Hive", "Дуэт"]
+    },
+    {
+      id: "rocket", name: "Rocket", act: "hive", hp: 199, ascHp: 209,
+      image: "assets/img/boss-rocket.png", difficulty: 4,
+      mechanic: "Второй участник дуэта Kaiser Crab. «Атака со спины» и «Ярость краба».",
+      tactic: "Следите за порядком целей: «Атака со спины» усиливает позиционные атаки. Убивайте одного противника быстро, чтобы не получать два удара за ход.",
+      tags: ["Акт 2", "Hive", "Дуэт"]
+    },
+    {
+      id: "knowledge-demon", name: "Knowledge Demon", act: "hive", hp: 379, ascHp: 399,
+      image: "assets/img/boss-knowledge-demon.png", difficulty: 4,
+      mechanic: "Фиксированный цикл из четырёх приёмов, лечится и наращивает силу.",
+      tactic: "Выучите цикл: тяжёлый ход всегда можно закрыть блоком. Не давайте боссу лечиться впустую — копите урон к ходам без восстановления.",
+      tags: ["Акт 2", "Hive"]
+    },
+    {
+      id: "the-insatiable", name: "The Insatiable", act: "hive", hp: 321, ascHp: 341,
+      image: "assets/img/boss-the-insatiable.png", difficulty: 5,
+      mechanic: "Засоряет колоду «Зыбучим песком», чередует массовые удары и огромный одиночный укус.",
+      tactic: "Чистка колоды и блок важнее скорости. Держите защиту под «Проглатывающий укус» и не позволяйте статусам накапливаться.",
+      tags: ["Акт 2", "Hive"]
+    },
+    {
+      id: "aeonglass", name: "Aeonglass", act: "glory", hp: 512, ascHp: 535,
+      image: "assets/img/boss-aeonglass.png", difficulty: 5,
+      mechanic: "«Иссушающее присутствие»: каждые 6 разыгранных карт добавляет «Иссушение» в руку. Имеет 3 «Артефакта».",
+      tactic: "Артефакты съедают первые дебаффы, поэтому уязвимость ставьте дважды. Не разыгрывайте лишние карты ради счётчика — каждая шестая карта стоит вам руки.",
+      tags: ["Акт 3", "Glory"]
+    },
+    {
+      id: "queen", name: "Queen", act: "glory", hp: 400, ascHp: 419,
+      image: "assets/img/boss-queen.png", difficulty: 5,
+      mechanic: "Сражается вместе с прислужниками. «Цепи» делают вытянутые карты связанными и ограничивают ход.",
+      tactic: "Планируйте ходы на три карты, а не на всю руку. Сначала уберите прислужников, иначе их урон суммируется с ударами королевы.",
+      tags: ["Акт 3", "Glory"]
+    },
+    {
+      id: "test-subject", name: "Test Subject", act: "glory", hp: 100, ascHp: 111,
+      image: "assets/img/boss-test-subject.png", difficulty: 5,
+      mechanic: "Три фазы: 100 → 200 → 300 HP. «Ярость», «Болезненные удары», затем «Неосязаемость».",
+      tactic: "Сохраняйте ресурсы на вторую и третью фазы. В финале урон проходит только через неосязаемость, поэтому яд и эффекты «в начале хода» ценнее прямых атак.",
+      tags: ["Акт 3", "Glory", "3 фазы"]
+    }
+  ],
+
+  relics: [
+    { id: "burning-blood", name: "Burning Blood", ru: "Горящая кровь", rarity: "starter", character: "Ironclad",
+      image: "assets/img/relic-burning-blood.png", desc: "В конце боя восстановить 6 HP.", flavor: "Кровь Железных клинков не остывает даже после смерти." },
+    { id: "ring-of-the-snake", name: "Ring of the Snake", ru: "Кольцо змеи", rarity: "starter", character: "Silent",
+      image: "assets/img/relic-ring-of-the-snake.png", desc: "В начале каждого боя взять 2 дополнительные карты.", flavor: "Подарок охотнице от той, кто уже не вернётся." },
+    { id: "cracked-core", name: "Cracked Core", ru: "Треснувшее ядро", rarity: "starter", character: "Defect",
+      image: "assets/img/relic-cracked-core.png", desc: "В начале каждого боя создать 1 сферу молнии.", flavor: "Даже повреждённый реактор продолжает работать." },
+    { id: "bound-phylactery", name: "Bound Phylactery", ru: "Связанный филактерий", rarity: "starter", character: "Necrobinder",
+      image: "assets/img/relic-bound-phylactery.png", desc: "В начале вашего хода совершить Призыв 1.", flavor: "Осколок души, привязанный к костяной руке." },
+    { id: "divine-right", name: "Divine Right", ru: "Божественное право", rarity: "starter", character: "Regent",
+      image: "assets/img/relic-divine-right.png", desc: "В начале каждого боя получить 3 звезды.", flavor: "Звёзды принадлежат тому, кто достаточно смел, чтобы их взять." },
+    { id: "song-bow", name: "Song Bow", ru: "Певучий лук", rarity: "starter", character: "Fool",
+      image: "assets/img/relic-song-bow.png", desc: "Начинать каждый бой с 6 прицела.", flavor: "Инструмент и оружие в одном корпусе." },
+
+    { id: "anchor", name: "Anchor", ru: "Якорь", rarity: "common", character: "Any",
+      image: "assets/img/relic-anchor.png", desc: "Начинать бой с 10 блоками." },
+    { id: "bag-of-preparation", name: "Bag of Preparation", ru: "Сумка для сборов", rarity: "common", character: "Any",
+      image: "assets/img/relic-bag-of-preparation.png", desc: "В начале боя взять 2 дополнительные карты." },
+    { id: "blood-vial", name: "Blood Vial", ru: "Флакон крови", rarity: "common", character: "Any",
+      image: "assets/img/relic-blood-vial.png", desc: "В начале боя восстановить 2 HP." },
+    { id: "bronze-scales", name: "Bronze Scales", ru: "Бронзовая чешуя", rarity: "common", character: "Any",
+      image: "assets/img/relic-bronze-scales.png", desc: "Начинать бой с 3 шипами." },
+    { id: "vajra", name: "Vajra", ru: "Ваджра", rarity: "common", character: "Any",
+      image: "assets/img/relic-vajra.png", desc: "Начинать бой с 1 силой." },
+    { id: "snecko-skull", name: "Snecko Skull", ru: "Череп снекко", rarity: "common", character: "Silent",
+      image: "assets/img/relic-snecko-skull.png", desc: "Накладывая яд, добавлять ещё 1 яд." },
+
+    { id: "akabeko", name: "Akabeko", ru: "Акабеко", rarity: "uncommon", character: "Any",
+      image: "assets/img/relic-akabeko.png", desc: "В начале боя получить 8 «Усердия»: следующая атака наносит больше урона." },
+    { id: "mercury-hourglass", name: "Mercury Hourglass", ru: "Ртутные часы", rarity: "uncommon", character: "Any",
+      image: "assets/img/relic-mercury-hourglass.png", desc: "В начале хода наносить 3 урона всем врагам." },
+    { id: "orichalcum", name: "Orichalcum", ru: "Орихалк", rarity: "uncommon", character: "Any",
+      image: "assets/img/relic-orichalcum.png", desc: "Если закончить ход без блока, получить 6 блоков." },
+    { id: "pen-nib", name: "Pen Nib", ru: "Наконечник пера", rarity: "uncommon", character: "Any",
+      image: "assets/img/relic-pen-nib.png", desc: "Каждая 10-я атака наносит двойной урон." },
+    { id: "paper-phrog", name: "Paper Phrog", ru: "Бумажная жаба", rarity: "uncommon", character: "Ironclad",
+      image: "assets/img/relic-paper-phrog.png", desc: "Уязвимые враги получают на 75% больше урона вместо 50%." },
+
+    { id: "art-of-war", name: "Art of War", ru: "Искусство войны", rarity: "rare", character: "Any",
+      image: "assets/img/relic-art-of-war.png", desc: "Если в ход не разыграна ни одна атака, в следующем ходу получить 1 дополнительную энергию." },
+    { id: "ice-cream", name: "Ice Cream", ru: "Мороженое", rarity: "rare", character: "Any",
+      image: "assets/img/relic-ice-cream.png", desc: "Энергия сохраняется между ходами." },
+    { id: "kunai", name: "Kunai", ru: "Кунай", rarity: "rare", character: "Any",
+      image: "assets/img/relic-kunai.png", desc: "За 3 атаки в одном ходу получить 1 ловкость." },
+    { id: "lizard-tail", name: "Lizard Tail", ru: "Хвост ящерицы", rarity: "rare", character: "Any",
+      image: "assets/img/relic-lizard-tail.png", desc: "При смерти один раз восстановить 50% максимального HP." },
+    { id: "mummified-hand", name: "Mummified Hand", ru: "Мумифицированная рука", rarity: "rare", character: "Any",
+      image: "assets/img/relic-mummified-hand.png", desc: "Разыгрывая талант, сделать случайную карту в руке бесплатной в этом ходу." },
+    { id: "tungsten-rod", name: "Tungsten Rod", ru: "Вольфрамовый стержень", rarity: "rare", character: "Any",
+      image: "assets/img/relic-tungsten-rod.png", desc: "Любая потеря HP уменьшается на 1." },
+
+    { id: "brimstone", name: "Brimstone", ru: "Сера", rarity: "shop", character: "Ironclad",
+      image: "assets/img/relic-brimstone.png", desc: "В начале хода получать 2 силы, все враги получают 1 силу." },
+    { id: "membership-card", name: "Membership Card", ru: "Членская карта", rarity: "shop", character: "Any",
+      image: "assets/img/relic-membership-card.png", desc: "Скидка 50% на все товары." },
+    { id: "chemical-x", name: "Chemical X", ru: "Химикат X", rarity: "shop", character: "Any",
+      image: "assets/img/relic-chemical-x.png", desc: "Эффект карт со стоимостью X увеличивается на 2." },
+
+    { id: "arcane-scroll", name: "Arcane Scroll", ru: "Магический свиток", rarity: "ancient", character: "Neow",
+      image: "assets/img/relic-arcane-scroll.png", desc: "При получении добавить случайную редкую карту в колоду." },
+    { id: "black-star", name: "Black Star", ru: "Чёрная звезда", rarity: "ancient", character: "Darv",
+      image: "assets/img/relic-black-star.png", desc: "Элитные враги дают дополнительную редкую карту." }
+  ],
+
+  potions: [
+    { id: "fire-potion", name: "Fire Potion", ru: "Зелье огня", rarity: "common", character: "Any",
+      image: "assets/img/potion-fire.png", desc: "Нанести 20 урона одному врагу." },
+    { id: "block-potion", name: "Block Potion", ru: "Зелье блока", rarity: "common", character: "Any",
+      image: "assets/img/potion-block.png", desc: "Получить 12 блоков." },
+    { id: "energy-potion", name: "Energy Potion", ru: "Зелье энергии", rarity: "common", character: "Any",
+      image: "assets/img/potion-energy.png", desc: "Получить 2 энергии." },
+    { id: "swift-potion", name: "Swift Potion", ru: "Зелье скорости", rarity: "common", character: "Any",
+      image: "assets/img/potion-swift.png", desc: "Взять 3 карты." },
+    { id: "strength-potion", name: "Strength Potion", ru: "Зелье силы", rarity: "common", character: "Any",
+      image: "assets/img/potion-strength.png", desc: "Получить 2 силы." },
+    { id: "dexterity-potion", name: "Dexterity Potion", ru: "Зелье ловкости", rarity: "common", character: "Any",
+      image: "assets/img/potion-dexterity.png", desc: "Получить 2 ловкости." },
+    { id: "focus-potion", name: "Focus Potion", ru: "Зелье фокуса", rarity: "common", character: "Defect",
+      image: "assets/img/potion-focus.png", desc: "Получить 2 фокуса." },
+    { id: "poison-potion", name: "Poison Potion", ru: "Зелье яда", rarity: "common", character: "Silent",
+      image: "assets/img/potion-poison.png", desc: "Наложить 6 яда." },
+    { id: "weak-potion", name: "Weak Potion", ru: "Зелье слабости", rarity: "common", character: "Any",
+      image: "assets/img/potion-weak.png", desc: "Наложить 3 слабости." },
+    { id: "vulnerable-potion", name: "Vulnerable Potion", ru: "Зелье уязвимости", rarity: "common", character: "Any",
+      image: "assets/img/potion-vulnerable.png", desc: "Наложить 3 уязвимости." },
+    { id: "blood-potion", name: "Blood Potion", ru: "Кровавое зелье", rarity: "common", character: "Ironclad",
+      image: "assets/img/potion-blood.png", desc: "Восстановить 20% максимального HP." },
+    { id: "star-potion", name: "Star Potion", ru: "Звёздное зелье", rarity: "common", character: "Regent",
+      image: "assets/img/potion-star.png", desc: "Получить 2 звезды." },
+    { id: "cunning-potion", name: "Cunning Potion", ru: "Зелье хитрости", rarity: "uncommon", character: "Silent",
+      image: "assets/img/potion-cunning.png", desc: "Добавить 3 улучшенные заточки в руку." },
+    { id: "king-s-courage", name: "King's Courage", ru: "Мужество короля", rarity: "uncommon", character: "Regent",
+      image: "assets/img/potion-kings-courage.png", desc: "Ковка 15." },
+    { id: "bottled-song", name: "Bottled Song", ru: "Песня в бутылке", rarity: "uncommon", character: "Fool",
+      image: "assets/img/potion-bottled-song.png", desc: "Добавить случайные карты «Ва», «Ки» и «Чо» в руку. В этом ходу они бесплатны." },
+    { id: "ghost-in-a-jar", name: "Ghost in a Jar", ru: "Призрак в банке", rarity: "rare", character: "Silent",
+      image: "assets/img/potion-ghost.png", desc: "Получить 1 «Неосязаемость»." },
+    { id: "fairy-in-a-bottle", name: "Fairy in a Bottle", ru: "Фея в бутылке", rarity: "rare", character: "Any",
+      image: "assets/img/potion-fairy.png", desc: "Когда HP должно упасть до 0, зелье тратится, а вы восстанавливаете 30% максимального HP." },
+    { id: "fruit-juice", name: "Fruit Juice", ru: "Фруктовый сок", rarity: "rare", character: "Any",
+      image: "assets/img/potion-fruit-juice.png", desc: "Получить 5 максимального HP." },
+    { id: "snecko-oil", name: "Snecko Oil", ru: "Масло снекко", rarity: "rare", character: "Any",
+      image: "assets/img/potion-snecko-oil.png", desc: "Взять 7 карт. Стоимость карт в руке становится случайной до конца хода." },
+    { id: "entropic-brew", name: "Entropic Brew", ru: "Энтропийный отвар", rarity: "rare", character: "Any",
+      image: "assets/img/potion-entropic-brew.png", desc: "Заполнить все пустые слоты зелий случайными зельями." }
+  ],
+
+  news: [
+    {
+      id: "fool-blitz-dread",
+      date: "2026-11-12",
+      dateLabel: "12 ноября 2026",
+      tag: "characters",
+      title: "The Fool, режимы Blitz и Dread: крупнейшее обновление раннего доступа",
+      excerpt: "Mega Crit добавила шестого персонажа и два новых режима — короткий Blitz и предельно сложный Dread.",
+      body: "Обновление v0.113.0 стало самым большим патчем раннего доступа. В игру вернулся The Fool — бард и лучник со стрелой, мелодиями и эмоциями. Одновременно появились режимы Blitz (сжатые забеги без карты и золота) и Dread (все модификаторы Ascension плюс усиленные боссы и накопительные проклятия). Dread открывается после достижения 10-го Ascension всеми персонажами.",
+      source: { label: "GamesRadar+", url: "https://www.gamesradar.com/games/roguelike/slay-the-spire-2s-biggest-update-yet-adds-the-roguelike-deckbuilders-first-new-character-and-two-new-game-modes/" }
+    },
+    {
+      id: "roadmap",
+      date: "2026-04-18",
+      dateLabel: "18 апреля 2026",
+      tag: "updates",
+      title: "Дорожная карта раннего доступа — без жёстких дат",
+      excerpt: "Mega Crit опубликовала планы развития, но отказалась привязывать их к календарю.",
+      body: "Студия объяснила, что не хочет торопить команду и выпускать сырые механики ради даты. В roadmap вошли новые персонажи, карты, реликвии, события и доработка кооператива. Точные сроки не называются — обновления выходят по мере готовности.",
+      source: { label: "Polygon", url: "https://www.polygon.com/slay-the-spire-2-first-roadmap/" }
+    },
+    {
+      id: "balance-patch",
+      date: "2026-03-27",
+      dateLabel: "27 марта 2026",
+      tag: "updates",
+      title: "Балансный патч и волна негативных отзывов",
+      excerpt: "Правки нескольких карт вызвали review bombing; часть изменений пришлось откатить.",
+      body: "Первый крупный патч ослабил связки, которые игроки считали слишком сильными. Реакция сообщества оказалась резкой, и Mega Crit выпустила второй патч, вернув часть значений. Студия подчеркнула, что баланс в раннем доступе — это постоянный процесс, а не финальная настройка.",
+      source: { label: "GameSpot", url: "https://www.gamespot.com/articles/slay-the-spire-2-dev-adjusts-update-that-led-to-review-bombing/1100-6539079/" }
+    },
+    {
+      id: "three-million",
+      date: "2026-03-13",
+      dateLabel: "13 марта 2026",
+      tag: "community",
+      title: "3 миллиона копий и 25 миллионов забегов за неделю",
+      excerpt: "Slay the Spire 2 стала самым успешным релизом рогалайк-декбилдера в Steam.",
+      body: "Mega Crit сообщила о трёх миллионах проданных копий за первую неделю раннего доступа и более чем 25 миллионах запущенных забегов. Игра заняла первое место среди рогалайков Steam по пиковому онлайну.",
+      source: { label: "GamesRadar+", url: "https://www.gamesradar.com/games/roguelike/slay-the-spire-2-has-been-out-for-merely-a-week-and-we-have-already-hit-3-million-units-sold-with-more-than-25-million-runs-says-a-stunned-mega-crit-after-becoming-steams-biggest-roguelike/" }
+    },
+    {
+      id: "400k-online",
+      date: "2026-03-06",
+      dateLabel: "6 марта 2026",
+      tag: "community",
+      title: "Пик онлайна превысил 400 000 игроков",
+      excerpt: "За сутки после релиза игра обошла рекорды Hades 2 и Mewgenics.",
+      body: "В день запуска в раннем доступе онлайн превысил 177 000 игроков, а уже на следующий день — 400 000. Показатель стал рекордным для рогалайк-декбилдеров в Steam и превысил пик нескольких крупных релизов той же недели.",
+      source: { label: "Polygon", url: "https://www.polygon.com/slay-spire-2-steam-concurrents-record/" }
+    },
+    {
+      id: "early-access-release",
+      date: "2026-03-05",
+      dateLabel: "5 марта 2026",
+      tag: "release",
+      title: "Slay the Spire 2 вышла в ранний доступ",
+      excerpt: "Windows, macOS и Linux, шесть персонажей и кооператив до четырёх игроков.",
+      body: "Ранний доступ стартовал 5 марта 2026 года. Игра предложила шесть персонажей, альтернативные версии актов, систему Ancients вместо босс-реликвий, зачарования карт и совместные забеги до четырёх человек. Часть карт и предметов на старте использовала временный арт.",
+      source: { label: "IGN", url: "https://www.ign.com/articles/slay-the-spire-2-launches-immediately-shatters-a-concurrent-player-record-on-steam" }
+    },
+    {
+      id: "delay-to-march",
+      date: "2025-09-11",
+      dateLabel: "11 сентября 2025",
+      tag: "release",
+      title: "Ранний доступ перенесён с 2025 на март 2026",
+      excerpt: "Mega Crit сдвинула релиз, чтобы удержать планку качества.",
+      body: "Изначально ранний доступ планировался на 2025 год. Студия перенесла запуск на 5 марта 2026, объяснив решение желанием выпустить игру в состоянии, соответствующем ожиданиям сообщества, а не гнаться за календарём.",
+      source: { label: "PC Gamer", url: "https://www.pcgamer.com/games/card-games/holiday-gaming-plans-in-shambles-as-slay-the-spire-2-gets-delayed-to-march-2026/" }
+    },
+    {
+      id: "announcement",
+      date: "2024-04-10",
+      dateLabel: "10 апреля 2024",
+      tag: "release",
+      title: "Анонс Slay the Spire 2",
+      excerpt: "Продолжение культового декбилдера анонсировали спустя пять лет после первой игры.",
+      body: "Mega Crit представила сиквел с новыми персонажами, альтернативными актами и поддержкой кооператива. Тогда же стало известно о переходе студии с Unity на Godot — после скандала вокруг лицензионной политики Unity.",
+      source: { label: "Rock Paper Shotgun", url: "https://www.rockpapershotgun.com/slay-the-spire-2-announced-entering-early-access-in-2025" }
+    }
+  ],
+
+  newsTags: {
+    release: "Релиз",
+    updates: "Обновления",
+    characters: "Персонажи",
+    community: "Сообщество"
+  }
+};

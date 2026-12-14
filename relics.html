@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Реликвии и зелья Slay the Spire 2: редкость, эффекты и предпросмотр описаний.">
+  <meta name="theme-color" content="#0b0e15">
+  <title>Реликвии и зелья — Slay the Spire 2</title>
+  <link rel="icon" href="assets/img/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l3 6 3 2-2 1v9H8v-9L6 10l3-2 3-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 3v17" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Slay the <em>Spire</em> 2</span>
+          <span class="brand-sub">Фан-энциклопедия</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="characters.html">Персонажи</a></li>
+          <li><a href="cards.html">Карты</a></li>
+          <li><a href="bosses.html">Боссы</a></li>
+          <li><a href="relics.html" aria-current="page">Реликвии и зелья</a></li>
+          <li><a href="news.html">Новости</a></li>
+          <li><a href="about.html">О проекте</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <noscript>
+    <p class="noscript">Каталог реликвий и зелий собирается скриптом. Включите JavaScript, чтобы увидеть раздел.</p>
+  </noscript>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Раздел 04</p>
+        <h1 id="page-title">Реликвии и зелья</h1>
+        <p class="page-lead">28 реликвий и 20 зелий раннего доступа. Переключайте вкладки, фильтруйте по редкости, а описание смотрите в панели предпросмотра или по тапу на тайле.</p>
+        <ul class="page-facts">
+          <li><strong>28</strong> реликвий</li>
+          <li><strong>20</strong> зелий</li>
+          <li><strong>2</strong> вкладки</li>
+          <li><strong>6</strong> редкостей реликвий</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Каталог</p>
+            <h2 id="catalog-title">Предметы забега</h2>
+          </div>
+          <p>На десктопе описание открывается при наведении или фокусе на тайле справа. На мобильном тайл раскрывает описание под собой.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Реликвии и зелья">
+          <button class="tab" type="button" role="tab" id="tab-relics" data-tab="relics" aria-selected="true" aria-controls="panel-relics" tabindex="0">
+            Реликвии <span class="tab-count" id="count-relics">28</span>
+          </button>
+          <button class="tab" type="button" role="tab" id="tab-potions" data-tab="potions" aria-selected="false" aria-controls="panel-potions" tabindex="-1">
+            Зелья <span class="tab-count" id="count-potions">20</span>
+          </button>
+        </div>
+
+        <div class="relic-layout">
+          <div>
+            <div class="relic-toolbar">
+              <div class="field">
+                <label for="item-rarity">Редкость</label>
+                <select class="select" id="item-rarity"></select>
+              </div>
+              <p class="result-count" id="items-count" role="status" aria-live="polite"></p>
+              <p class="relic-toolbar-note">Наведите на тайл или сфокусируйтесь на нём клавишей Tab.</p>
+            </div>
+
+            <div id="panel-relics" data-panel="relics" role="tabpanel" aria-labelledby="tab-relics" tabindex="0">
+              <div class="relic-grid" id="relics-grid"></div>
+            </div>
+
+            <div id="panel-potions" data-panel="potions" role="tabpanel" aria-labelledby="tab-potions" tabindex="0" hidden>
+              <div class="relic-grid" id="potions-grid"></div>
+            </div>
+
+            <div class="empty-state" id="items-empty" hidden>
+              <h2 id="items-empty-title"></h2>
+              <p id="items-empty-text"></p>
+            </div>
+          </div>
+
+          <aside class="preview-panel" id="preview-panel" aria-label="Предпросмотр предмета">
+            <p class="preview-hint">Наведите на предмет или сфокусируйтесь, чтобы увидеть описание. На телефоне — коснитесь тайла.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="rarity-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Редкость</p>
+            <h2 id="rarity-title">Откуда берутся предметы</h2>
+          </div>
+          <p>Редкость определяет, где и как часто встречается реликвия или зелье.</p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card">
+            <span class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Реликвии</h3>
+            <p>Стартовые и обычные падают в наградах и сундуках, редкие и магазинные — реже. Древние реликвии дают Ancients в обмен на услугу или жертву.</p>
+            <div class="tag-list"><span class="tag">Starter</span><span class="tag">Common</span><span class="tag">Rare</span><span class="tag">Ancient</span></div>
+          </article>
+          <article class="audience-card">
+            <span class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v5L5 18a2 2 0 002 2h10a2 2 0 002-2l-5-10V3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14h8" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <h3>Зелья</h3>
+            <p>Обычные, необычные и редкие зелья занимают слоты, которых по умолчанию три. Часть зелий доступна только конкретному персонажу.</p>
+            <div class="tag-list"><span class="tag">Common</span><span class="tag">Uncommon</span><span class="tag">Rare</span></div>
+          </article>
+          <article class="audience-card">
+            <span class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Персонажи</h3>
+            <p>У части предметов указан персонаж: например, Snecko Skull усиливает яд только у Silent, а King's Courage доступен Regent.</p>
+            <div class="tag-list"><span class="tag">Silent</span><span class="tag">Regent</span><span class="tag">Fool</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l3 6 3 2-2 1v9H8v-9L6 10l3-2 3-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M12 3v17" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">Slay the <em>Spire</em> 2</span>
+              <span class="brand-sub">Фан-энциклопедия</span>
+            </span>
+          </a>
+          <p>Некоммерческий фанатский справочник по Slay the Spire 2: персонажи, карты, боссы, реликвии, зелья и новости раннего доступа.</p>
+          <p class="small">Данные актуальны на декабрь 2026. Сайт не связан с Mega Crit.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <h2 class="footer-title">Разделы</h2>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="characters.html">Персонажи</a></li>
+            <li><a href="cards.html">Карты</a></li>
+            <li><a href="bosses.html">Боссы</a></li>
+            <li><a href="relics.html" aria-current="page">Реликвии и зелья</a></li>
+            <li><a href="news.html">Новости</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-subscribe">
+          <h2 class="footer-title">Подписка на обновления</h2>
+          <p>Только важные патчи и новости. Это демо — письма не отправляются.</p>
+          <form class="subscribe-form" data-form="subscribe" novalidate>
+            <div class="subscribe-row">
+              <label class="visually-hidden" for="footer-email">Email для подписки</label>
+              <input class="input" id="footer-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="footer-email-error">
+              <button class="btn btn-primary" type="submit">Подписаться</button>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" name="consent" required aria-describedby="footer-consent-error">
+              <span>Согласен на обработку email для рассылки.</span>
+            </label>
+            <p class="field-error" id="footer-email-error" data-error-for="email"></p>
+            <p class="field-error" id="footer-consent-error" data-error-for="consent"></p>
+            <p class="form-success" role="status" data-form-status hidden></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Фан-сайт Slay the Spire 2. Игра и изображения — Mega Crit. Не аффилирован.</p>
+        <p><a href="about.html#sources">Источники</a> · <a href="about.html#feedback">Обратная связь</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

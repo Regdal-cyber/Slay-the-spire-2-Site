@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Карты Slay the Spire 2: поиск по названию и описанию, фильтры по персонажу, типу, редкости и стоимости.">
+  <meta name="theme-color" content="#0b0e15">
+  <title>Карты — Slay the Spire 2</title>
+  <link rel="icon" href="assets/img/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l3 6 3 2-2 1v9H8v-9L6 10l3-2 3-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 3v17" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Slay the <em>Spire</em> 2</span>
+          <span class="brand-sub">Фан-энциклопедия</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="characters.html">Персонажи</a></li>
+          <li><a href="cards.html" aria-current="page">Карты</a></li>
+          <li><a href="bosses.html">Боссы</a></li>
+          <li><a href="relics.html">Реликвии и зелья</a></li>
+          <li><a href="news.html">Новости</a></li>
+          <li><a href="about.html">О проекте</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <noscript>
+    <p class="noscript">Поиск и фильтры карт работают на JavaScript. Включите его, чтобы увидеть каталог.</p>
+  </noscript>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Раздел 02</p>
+        <h1 id="page-title">Карты</h1>
+        <p class="page-lead">54 карты шести персонажей с эффектами по-русски и усиленными версиями. Ищите по названию или тексту, комбинируйте фильтры — список обновляется сразу.</p>
+        <ul class="page-facts">
+          <li><strong>54</strong> карты</li>
+          <li><strong>6</strong> персонажей</li>
+          <li><strong>3</strong> типа карт</li>
+          <li><strong>4</strong> фильтра</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="filter-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="filter-title">Поиск и фильтрация карт</h2>
+
+        <form class="filter-panel" id="cards-filter" role="search" aria-label="Поиск и фильтры карт" novalidate>
+          <div class="search-field">
+            <label class="field-label" for="card-q">Поиск карт</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input id="card-q" name="q" type="search" placeholder="Например, Bash или «уязвимость»" autocomplete="off" aria-describedby="cards-hint">
+              <button class="search-clear" type="button" id="card-q-clear" aria-label="Очистить поиск"><span aria-hidden="true">×</span></button>
+            </div>
+          </div>
+
+          <div class="filter-grid">
+            <div class="field">
+              <label for="filter-character">Персонаж</label>
+              <select class="select" id="filter-character" name="character"></select>
+            </div>
+            <div class="field">
+              <label for="filter-type">Тип</label>
+              <select class="select" id="filter-type" name="type"></select>
+            </div>
+            <div class="field">
+              <label for="filter-rarity">Редкость</label>
+              <select class="select" id="filter-rarity" name="rarity"></select>
+            </div>
+            <div class="field">
+              <label for="filter-cost">Стоимость</label>
+              <select class="select" id="filter-cost" name="cost"></select>
+            </div>
+          </div>
+
+          <p class="filter-hint" id="cards-hint">Поиск идёт по английскому названию, русскому переводу и тексту эффекта, без учёта регистра. Фильтры комбинируются по «И».</p>
+
+          <div class="filter-actions">
+            <p class="result-count" id="cards-count" role="status" aria-live="polite"></p>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="reset-cards">Сбросить фильтры</button>
+          </div>
+        </form>
+
+        <div class="cards-grid" id="cards-grid"></div>
+
+        <div class="empty-state" id="cards-empty" hidden>
+          <h2 id="cards-empty-title"></h2>
+          <p id="cards-empty-text"></p>
+          <button class="btn btn-primary" type="button" data-action="reset-cards">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="legend-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Обозначения</p>
+            <h2 id="legend-title">Как читать карточку</h2>
+          </div>
+          <p>Названия карт оставлены английскими, как в игре; под ними — русский перевод.</p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card">
+            <span class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Стоимость</h3>
+            <p>Число в тёмном круге — энергия. «X» — переменная стоимость. У Regent под числом показана цена в звёздах: например, «★ 2».</p>
+            <div class="tag-list"><span class="tag">0–3</span><span class="tag">X</span><span class="tag">★</span></div>
+          </article>
+          <article class="audience-card">
+            <span class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 12h16M4 19h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Тип и редкость</h3>
+            <p>Attack, Skill и Power переведены как «Атака», «Навык» и «Талант». Редкость влияет на шанс встретить карту в наградах.</p>
+            <div class="tag-list"><span class="tag">Атака</span><span class="tag">Навык</span><span class="tag">Талант</span></div>
+          </article>
+          <article class="audience-card">
+            <span class="audience-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Улучшение</h3>
+            <p>Строка «Улучшение» показывает, что изменится после апгрейда. Если её нет, карта не улучшается или эффект не меняется.</p>
+            <div class="tag-list"><span class="tag">Апгрейд</span><span class="tag">Билд</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l3 6 3 2-2 1v9H8v-9L6 10l3-2 3-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M12 3v17" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">Slay the <em>Spire</em> 2</span>
+              <span class="brand-sub">Фан-энциклопедия</span>
+            </span>
+          </a>
+          <p>Некоммерческий фанатский справочник по Slay the Spire 2: персонажи, карты, боссы, реликвии, зелья и новости раннего доступа.</p>
+          <p class="small">Данные актуальны на декабрь 2026. Сайт не связан с Mega Crit.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <h2 class="footer-title">Разделы</h2>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="characters.html">Персонажи</a></li>
+            <li><a href="cards.html" aria-current="page">Карты</a></li>
+            <li><a href="bosses.html">Боссы</a></li>
+            <li><a href="relics.html">Реликвии и зелья</a></li>
+            <li><a href="news.html">Новости</a></li>
+            <li><a href="about.html">О проекте</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-subscribe">
+          <h2 class="footer-title">Подписка на обновления</h2>
+          <p>Только важные патчи и новости. Это демо — письма не отправляются.</p>
+          <form class="subscribe-form" data-form="subscribe" novalidate>
+            <div class="subscribe-row">
+              <label class="visually-hidden" for="footer-email">Email для подписки</label>
+              <input class="input" id="footer-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="footer-email-error">
+              <button class="btn btn-primary" type="submit">Подписаться</button>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" name="consent" required aria-describedby="footer-consent-error">
+              <span>Согласен на обработку email для рассылки.</span>
+            </label>
+            <p class="field-error" id="footer-email-error" data-error-for="email"></p>
+            <p class="field-error" id="footer-consent-error" data-error-for="consent"></p>
+            <p class="form-success" role="status" data-form-status hidden></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Фан-сайт Slay the Spire 2. Игра и изображения — Mega Crit. Не аффилирован.</p>
+        <p><a href="about.html#sources">Источники</a> · <a href="about.html#feedback">Обратная связь</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
